@@ -2274,6 +2274,7 @@ document.getElementById('plannerWhatsApp').addEventListener('click',()=>{
   const msg=`Hello GeoNest Studio, I would like to discuss an interior project.\nConfiguration: ${plannerHome.value}\nCarpet area: ${area} sq. ft.\nRequirement: ${plannerScope.value}\nMy target planning budget: ${formatINR(rate)} per sq. ft.\nCalculated target budget: ${formatINR(total)}\nPlease help me understand the scope and actual quotation.`;
   window.open(`https://wa.me/91${PHONE}?text=${encodeURIComponent(msg)}`,'_blank','noopener');
   if(typeof gtag==='function')gtag('event','budget_planner_whatsapp',{event_category:'Lead',event_label:'Budget Planner'});
+  if(typeof gtag==='function')gtag('event','manual_event_REQUEST_QUOTE');
 });
 
 document.getElementById('enquiryForm').addEventListener('submit',e=>{
@@ -2290,6 +2291,7 @@ document.getElementById('enquiryForm').addEventListener('submit',e=>{
       event_label:'WhatsApp Enquiry Form'
     }
   );
+  gtag('event','manual_event_REQUEST_QUOTE');
 
 
   const msg=
@@ -2330,6 +2332,7 @@ document.addEventListener('click',e=>{
         event_label:a.textContent.trim()||'WhatsApp'
       }
     );
+    gtag('event','manual_event_REQUEST_QUOTE');
 
 
   }else if(href.startsWith('tel:')){
@@ -2342,6 +2345,7 @@ document.addEventListener('click',e=>{
         event_label:a.textContent.trim()||'Phone Call'
       }
     );
+    gtag('event','manual_event_REQUEST_QUOTE');
 
 
   }else if(href.includes('/review')){
